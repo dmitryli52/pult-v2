@@ -15,11 +15,15 @@
 <link rel="stylesheet" href="/assets/pages.css">
 <style>
   /* Финальный экран: фон внутри приборной панели, как на главной */
-  .page-main .final{padding:24px 0 78px;background:transparent;border-top:0;margin-top:0}
+  .page-main .final{padding:24px 0 78px;background:transparent;border-top:0;margin-top:0;overflow:visible}
   .page-main .final .final__bg{z-index:0;object-position:50% 42%}
   .page-main .final .final__shade{z-index:1}
   .page-main .final .final__scan{z-index:1}
   .page-main .final .final__in{z-index:2;padding:clamp(30px,4vw,54px) clamp(22px,3.4vw,44px);max-width:650px}
+  .page-main .final .final__in h2{max-width:none;margin-top:12px;font:800 clamp(30px,3.7vw,50px)/1.02 var(--sans);letter-spacing:-.05em}
+  .page-main .feat__n{display:block;margin-bottom:10px;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#FF4757}
+  .page-main .feats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .page-main .feat .btn{margin-top:16px}
   /* План запуска: центрированный заголовок, как на главной */
   .page-main .plan .sec__head--center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
   .page-main .plan .sec__head--center .sec__note{max-width:60ch;margin-top:14px;justify-self:auto}
@@ -67,7 +71,7 @@
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="list">
   <div class="wrap">
     <div class="sec__head">
       <span class="kicker" data-in>Список</span>
