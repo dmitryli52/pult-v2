@@ -13,6 +13,17 @@
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/v2.css">
 <link rel="stylesheet" href="/assets/pages.css">
+<style>
+  /* Финальный экран: фон внутри приборной панели, как на главной */
+  .page-main .final{padding:24px 0 78px;background:transparent;border-top:0;margin-top:0}
+  .page-main .final .final__bg{z-index:0;object-position:50% 42%}
+  .page-main .final .final__shade{z-index:1}
+  .page-main .final .final__scan{z-index:1}
+  .page-main .final .final__in{z-index:2;padding:clamp(30px,4vw,54px) clamp(22px,3.4vw,44px);max-width:650px}
+  /* План запуска: центрированный заголовок, как на главной */
+  .page-main .plan .sec__head--center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+  .page-main .plan .sec__head--center .sec__note{max-width:60ch;margin-top:14px;justify-self:auto}
+</style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="page">
@@ -84,16 +95,36 @@
   </div>
 </section>
 
-<section class="sec">
+<section class="final" id="final">
   <div class="wrap">
-    <div class="device device--final final-device" data-in>
+    <div class="device device--final" data-in>
       <i class="screw screw--tl screw--dark" aria-hidden="true"></i>
       <i class="screw screw--tr screw--dark" aria-hidden="true"></i>
       <i class="screw screw--bl screw--dark" aria-hidden="true"></i>
       <i class="screw screw--br screw--dark" aria-hidden="true"></i>
-      <div class="device__label"><span>ЭКРАН 04 · РАССВЕТ</span><span class="device__scan"><i class="led led--pulse"></i> 09:00</span></div>
-      <div class="device__screen final__screen"> <img class="final__bg" src="/assets/city-dawn.webp" srcset="/assets/city-dawn.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" loading="eager" decoding="async"> <div class="final__shade" aria-hidden="true"></div> <div class="final__scan" aria-hidden="true"></div><div class="final__in final__in--panel"> <span class="kicker kicker_light" data-in>Посадка</span> <h2 data-in>Не нашли свою нишу?</h2> <p class="lead lead_light" data-in style="--d:.08s">Напишите, чем занимаетесь: посмотрим базу и скажем честно, даст ли реанимация результат именно в вашем случае.</p> <div class="cta cta_center" data-in style="--d:.14s"> <a class="btn btn_sun" href="https://t.me/dmitrylysenkov" target="_blank" rel="noopener">Обсудить запуск</a> <a class="btn btn_glass" href="https://t.me/dmitrylysenkov" target="_blank" rel="noopener">Написать в Telegram</a> </div> <p class="final__note" data-in style="--d:.2s">Официальный партнёр платформы Лидгена · ответим в течение дня</p> </div> </div>
-      <div class="device__bottom"><div class="vents" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">LP-01 · DIRECTIONS</span><span class="mono">3 НАПРАВЛЕНИЯ</span></div>
+      <div class="device__label">
+        <span>ЭКРАН 04 · РАССВЕТ</span>
+        <span class="device__scan"><i class="led led--pulse"></i> 09:00</span>
+      </div>
+      <div class="device__screen final__screen">
+        <img class="final__bg" src="/assets/city-dawn.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        <div class="final__shade" aria-hidden="true"></div>
+        <div class="final__scan" aria-hidden="true"></div>
+        <div class="final__in">
+          <span class="kicker kicker--light">Посадка</span>
+          <h2>Не нашли свою нишу?</h2>
+          <p>Напишите, чем занимаетесь: посмотрим базу и скажем честно, даст ли реанимация результат именно в вашем случае.</p>
+          <div class="final__cta">
+            <a class="btn btn--hot" href="https://t.me/dmitrylysenkov" target="_blank" rel="noopener">Обсудить пробу <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost btn--ghost-dark" href="https://t.me/dmitrylysenkov" target="_blank" rel="noopener">Написать в Telegram</a>
+          </div>
+          <p class="final__meta"><i class="led led--pulse" aria-hidden="true"></i> СИСТЕМА НА СВЯЗИ · 3 НАПРАВЛЕНИЯ · 24/7</p>
+        </div>
+      </div>
+      <div class="device__bottom">
+        <div class="vents" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="mono">LP-01 · DIRECTIONS</span>
+      </div>
     </div>
   </div>
 </section>

@@ -13,6 +13,17 @@
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/v2.css">
 <link rel="stylesheet" href="/assets/pages.css">
+<style>
+  /* Финальный экран: фон внутри приборной панели, как на главной */
+  .page-main .final{padding:24px 0 78px;background:transparent;border-top:0;margin-top:0}
+  .page-main .final .final__bg{z-index:0;object-position:50% 42%}
+  .page-main .final .final__shade{z-index:1}
+  .page-main .final .final__scan{z-index:1}
+  .page-main .final .final__in{z-index:2;padding:clamp(30px,4vw,54px) clamp(22px,3.4vw,44px);max-width:650px}
+  /* План запуска: центрированный заголовок, как на главной */
+  .page-main .plan .sec__head--center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+  .page-main .plan .sec__head--center .sec__note{max-width:60ch;margin-top:14px;justify-self:auto}
+</style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="page">
@@ -83,18 +94,25 @@
   </div>
 </section>
 
-<section class="sec" id="how">
+<section class="plan" id="how">
   <div class="wrap">
-    <div class="sec__head">
-      <span class="kicker" data-in>Как это устроено</span>
-      <h2 data-in>Четыре шага от вашей базы до тёплого диалога</h2>
-      <p class="sec__note" data-in>Ничего не нужно внедрять самим: платформу, сценарии и промпты настраиваем мы, вы даёте базу и материалы.</p>
+    <div class="sec__head sec__head--center" data-in>
+      <span class="kicker">Как это устроено</span>
+      <h2>Четыре шага от вашей базы до тёплого диалога</h2>
+      <p class="sec__note">Ничего не нужно внедрять самим: платформу, сценарии и промпты настраиваем мы, вы даёте базу и материалы.</p>
     </div>
-    <div class="steps">
-      <div class="step" data-in><span class="step__n">Шаг 1</span><h3>Разбираем базу</h3><p>Смотрим, что есть: телефоны, Telegram, дата расчёта, что считали. Чистим дубли и нерабочие номера.</p></div>
-      <div class="step" data-in style="--d:.06s"><span class="step__n">Шаг 2</span><h3>Пишем первое сообщение</h3><p>Не «выгодное предложение», а короткий вопрос по прошлому проекту: актуален ли он и что изменилось.</p></div>
-      <div class="step" data-in style="--d:.12s"><span class="step__n">Шаг 3</span><h3>ИИ ведёт переписку</h3><p>Отвечает по вашим материалам, уточняет объект, объём и сроки, отсеивает тех, кому это не нужно.</p></div>
-      <div class="step" data-in style="--d:.18s"><span class="step__n">Шаг 4</span><h3>Передаём тёплых</h3><p>Менеджер получает диалог с историей и готовым запросом на расчёт – а не холодный номер из списка.</p></div>
+
+    <div class="steps" data-steps>
+      <span class="steps__track" aria-hidden="true"><i data-steps-fill></i></span>
+      <article class="step" data-in><span class="step__n">01</span><h3>Разбираем базу</h3><p>Смотрим, что есть: телефоны, Telegram, дата расчёта, что считали. Чистим дубли и нерабочие номера</p></article>
+      <article class="step" data-in style="--d:.05s"><span class="step__n">02</span><h3>Пишем первое сообщение</h3><p>Не «выгодное предложение», а короткий вопрос по прошлому проекту: актуален ли он и что изменилось</p></article>
+      <article class="step" data-in style="--d:.1s"><span class="step__n">03</span><h3>ИИ ведёт переписку</h3><p>Отвечает по вашим материалам, уточняет объект, объём и сроки, отсеивает тех, кому это не нужно</p></article>
+      <article class="step" data-in style="--d:.15s"><span class="step__n">04</span><h3>Передаём тёплых</h3><p>Менеджер получает диалог с историей и готовым запросом на расчёт – а не холодный номер из списка</p></article>
+    </div>
+
+    <div class="plan__end" data-in>
+      <b>3–5 дней</b>
+      <span>от выгрузки базы до первого отчёта по сотне контактов</span>
     </div>
   </div>
 </section>
@@ -200,16 +218,36 @@
   </div>
 </section>
 
-<section class="sec">
+<section class="final" id="final">
   <div class="wrap">
-    <div class="device device--final final-device" data-in>
+    <div class="device device--final" data-in>
       <i class="screw screw--tl screw--dark" aria-hidden="true"></i>
       <i class="screw screw--tr screw--dark" aria-hidden="true"></i>
       <i class="screw screw--bl screw--dark" aria-hidden="true"></i>
       <i class="screw screw--br screw--dark" aria-hidden="true"></i>
-      <div class="device__label"><span>ЭКРАН 04 · РАССВЕТ</span><span class="device__scan"><i class="led led--pulse"></i> 09:00</span></div>
-      <div class="device__screen final__screen"> <img class="final__bg" src="/assets/city-dawn.webp" srcset="/assets/city-dawn.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" loading="eager" decoding="async"> <div class="final__shade" aria-hidden="true"></div> <div class="final__scan" aria-hidden="true"></div><div class="final__in final__in--panel"> <span class="kicker kicker_light" data-in>Посадка</span> <h2 data-in>Покажем это на вашей базе</h2> <p class="lead lead_light" data-in style="--d:.08s">Соберём пробу на 100 контактах: посмотрим, что лежит в базе, напишем и покажем три цифры. Дальше – ваше решение.</p> <div class="cta cta_center" data-in style="--d:.14s"> <a class="btn btn_sun" href="https://t.me/dmitrylysenkov" target="_blank" rel="noopener">Обсудить пробу</a> <a class="btn btn_glass" href="https://t.me/dmitrylysenkov" target="_blank" rel="noopener">Написать в Telegram</a> </div> <p class="final__note" data-in style="--d:.2s">Официальный партнёр платформы Лидгена · ответим в течение дня</p> </div> </div>
-      <div class="device__bottom"><div class="vents" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mono">LP-01 · BASE REVIVAL</span><span class="mono">100 КОНТАКТОВ</span></div>
+      <div class="device__label">
+        <span>ЭКРАН 04 · РАССВЕТ</span>
+        <span class="device__scan"><i class="led led--pulse"></i> 09:00</span>
+      </div>
+      <div class="device__screen final__screen">
+        <img class="final__bg" src="/assets/city-dawn.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        <div class="final__shade" aria-hidden="true"></div>
+        <div class="final__scan" aria-hidden="true"></div>
+        <div class="final__in">
+          <span class="kicker kicker--light">Посадка</span>
+          <h2>Покажем это на вашей базе</h2>
+          <p>Соберём пробу на 100 контактах: посмотрим, что лежит в базе, напишем и покажем три цифры. Дальше – ваше решение.</p>
+          <div class="final__cta">
+            <a class="btn btn--hot" href="https://t.me/dmitrylysenkov" target="_blank" rel="noopener">Обсудить пробу <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost btn--ghost-dark" href="https://t.me/dmitrylysenkov" target="_blank" rel="noopener">Написать в Telegram</a>
+          </div>
+          <p class="final__meta"><i class="led led--pulse" aria-hidden="true"></i> СИСТЕМА НА СВЯЗИ · 100 КОНТАКТОВ В ПРОБЕ</p>
+        </div>
+      </div>
+      <div class="device__bottom">
+        <div class="vents" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="mono">LP-01 · BASE REVIVAL</span>
+      </div>
     </div>
   </div>
 </section>
@@ -249,6 +287,34 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var plan = document.querySelector('[data-steps]');
+  var fill = document.querySelector('[data-steps-fill]');
+  if (!plan || !fill) return;
+  var items = [].slice.call(plan.querySelectorAll('.step'));
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function update() {
+    var r = plan.getBoundingClientRect();
+    var start = window.innerHeight * 0.9;
+    var end = window.innerHeight * 0.36;
+    var p = clamp((start - r.top) / Math.max(1, start - end), 0, 1);
+    fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    items.forEach(function (item, i) {
+      item.classList.toggle('is-on', p >= i / Math.max(1, items.length - 1));
+    });
+  }
+  var raf = 0;
+  function onScroll() {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = 0; update(); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
 
 <script src="/assets/site.js"></script>
 </body>
